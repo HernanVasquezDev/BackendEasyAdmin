@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: faciladmin-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/faciladmin}
+    username: ${DB_USERNAME:faciladmin}
+    password: ${DB_PASSWORD:faciladmin}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+
+  security:
+    filter:
+      order: 10
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+faciladmin:
+  security:
+    jwt-secret: ${JWT_SECRET:change-me-in-production}
+  vertex-ai:
+    project-id: ${GCP_PROJECT_ID:}
+    location: ${GCP_LOCATION:us-central1}
+    gemini-model: ${GEMINI_MODEL:gemini-1.5-pro}
